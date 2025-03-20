@@ -1,7 +1,7 @@
 export async function authorize() {
     const url = `https://learn.zone01kisumu.ke/api/auth/signin`
     const username = `jmuchiri`
-    const password = `password`
+    const password = `Gr33ndew@ld`
     try {
     const response = await fetch(url, {
         method: 'POST', 
