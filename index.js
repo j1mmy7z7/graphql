@@ -1,5 +1,6 @@
 import { authorize } from "./js/auth.mjs";
 import { query } from "./js/query.mjs";
+import { main } from "./js/main.mjs";
 
 document.addEventListener('DOMContentLoaded', async () => {
     const bear_token = await authorize()
@@ -21,9 +22,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         console.log(`The issue is ${data}`)
     } else {
         data = await response.json()
-        console.log("the data is ", data)
     }
 
-
+    main(data)
 
 })
