@@ -53,7 +53,7 @@ export const query = `
        amount
      }
   
-#   #completed projects
+  #completed projects
   projects:progress(where: { 
     _and: [
       { eventId: { _eq: 75 } },
@@ -68,7 +68,7 @@ export const query = `
   }
   
   #transcations for the module
-  module_transcations:transaction(where : { eventId: {_eq: 75} _and: {type : {_eq : "xp"}}}){
+  module_transactions:transaction(where : { eventId: {_eq: 75} _and: {type : {_eq : "xp"}}}){
   type
     amount
     object{
@@ -86,7 +86,7 @@ export const query = `
 	}
   
   #results for piscine js
-  pisicneJs_result:result (where : { eventId: { _eq: 83}}){
+  piscineJs_result:result (where : { eventId: { _eq: 83}}){
     grade
     object{
       name
