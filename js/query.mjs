@@ -1,6 +1,6 @@
 export const query = `
     {
-  user {
+  userData: user {
     login
     firstName
     lastName
