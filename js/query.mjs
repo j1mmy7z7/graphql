@@ -1,4 +1,4 @@
-const query = `
+export const query = `
     {
   user {
     login
