@@ -60,8 +60,12 @@ export const query = `
       { object: { type: { _eq: "project" } } },
       { grade: { _gt: 1 } }
     ]
-  }) {
-    grade 	
+  }
+  distinct_on:objectId  
+  ) {
+    grade
+    createdAt
+    updatedAt 	
     object{
       name
     }
