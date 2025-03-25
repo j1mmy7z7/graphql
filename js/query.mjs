@@ -73,15 +73,21 @@ export const query = `
   
   #transcations for the module
   module_transactions:transaction(where : { eventId: {_eq: 75} _and: {type : {_eq : "xp"}}}){
-  type
     amount
+    createdAt
     object{
       name
+      type
     }
   }
   
   #results for pisicne go
-	piscineGo_result:result (where : { eventId: { _eq: 5}}){
+	piscineGo_result:result (where: { 
+    _and: [
+      { eventId: { _eq: 5 } },
+      { object: { type: { _neq: "piscine" } } }
+    ]
+  }){
 	grade
 	object{
 		name
@@ -90,13 +96,18 @@ export const query = `
 	}
   
   #results for piscine js
-  piscineJs_result:result (where : { eventId: { _eq: 83}}){
-    grade
-    object{
-      name
-      type
-        }
-    }
+  piscineJs_result:result (where: { 
+    _and: [
+      { eventId: { _eq: 83 } },
+      { object: { type: { _neq: "piscine" } } }
+    ]
+  }){
+	grade
+	object{
+		name
+		type
+		}
+	}
 }
 
 `
