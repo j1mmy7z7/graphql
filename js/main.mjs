@@ -67,6 +67,13 @@ return `
 }
 
 function renderGo(xp , level , transaction) {
+    const data = transaction.map(project => flattenObject(project))
+    const nameMap = data.reduce((acc, obj) => {
+        const name = obj.name;
+        acc[name] = (acc[name] || 0) + 1;
+        return acc;
+      }, {});
+      console.log("this is the data ", nameMap)
 
 }
 
