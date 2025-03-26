@@ -1,38 +1,38 @@
 export function main(userQuery) {
-    const main = document.querySelector('.content')
-    console.log(userQuery)
-    const user = userQuery.data.userData[0]
-    main.innerHTML += userData(user)
+  const main = document.querySelector('.content')
+  console.log(userQuery)
+  const user = userQuery.data.userData[0]
+  main.innerHTML += userData(user)
 
-    //function render skills
-    const skills = userQuery.data.skills.module_level 
-
-
-    //function to render module stuff
-    const module_xp = user.totalModuleXp.aggregate.sum.amount
-    const module_level = user.module_level[0].level
-    const transactions = userQuery.data.module_transactions
-    const auditRatio = user.auditRatio
-    const projects = userQuery.data.projects
-    main.innerHTML += renderModule(module_xp, module_level, transactions, auditRatio, projects, skills)
+  //function render skills
+  const skills = userQuery.data.skills.module_level
 
 
-    //function to render piscine go
-    const go_xp = user.totalGoXp.aggregate.sum.amount
-    const go_level = user.piscineGo_level[0].level
-    const go_transaction = userQuery.data.piscineGo_result
-    renderGo(go_xp, go_level, go_transaction)
+  //function to render module stuff
+  const module_xp = user.totalModuleXp.aggregate.sum.amount
+  const module_level = user.module_level[0].level
+  const transactions = userQuery.data.module_transactions
+  const auditRatio = user.auditRatio
+  const projects = userQuery.data.projects
+  main.innerHTML += renderModule(module_xp, module_level, transactions, auditRatio, projects, skills)
 
 
-    //functio to render piscine js
-    const js_xp = user.totalJsXp.aggregate.sum.amount
-    const js_level = user.piscineJs_level[0].level
-    const js_transaction = userQuery.data.piscineJs_result
-    renderJs(js_xp, js_level, js_transaction)
+  //function to render piscine go
+  const go_xp = user.totalGoXp.aggregate.sum.amount
+  const go_level = user.piscineGo_level[0].level
+  const go_transaction = userQuery.data.piscineGo_result
+  renderGo(go_xp, go_level, go_transaction)
+
+
+  //functio to render piscine js
+  const js_xp = user.totalJsXp.aggregate.sum.amount
+  const js_level = user.piscineJs_level[0].level
+  const js_transaction = userQuery.data.piscineJs_result
+  renderJs(js_xp, js_level, js_transaction)
 }
 
 function userData(user) {
-    return`
+  return `
     <div class="user-data">
         <div class="name">  </span>
             <span> Welcome ${user.firstName} ${user.lastName} </span>
@@ -44,11 +44,11 @@ function userData(user) {
     `
 }
 
-function renderModule(xp, level, transactions, ratio, projects, skills){
-return `
+function renderModule(xp, level, transactions, ratio, projects, skills) {
+  return `
     <div class="module">
         <div class="xp">
-            ${Math.round(Number(xp)/1000)}
+            ${Math.round(Number(xp) / 1000)}
         </div>
         <div class="level module"> 
             Level: ${level}
@@ -66,125 +66,132 @@ return `
 `
 }
 
-function renderGo(xp , level , transaction) {
-    const data = transaction.map(project => flattenObject(project))
-    const nameMap = data.reduce((acc, obj) => {
-        const name = obj.name;
-        acc[name] = (acc[name] || 0) + 1;
-        return acc;
-      }, {});
-      console.log("this is the data ", nameMap)
+function renderGo(xp, level, transaction) {
+  const data = transaction.map(project => flattenObject(project))
+  console.log("this is data for piscine Go", data)
+  const nameMap = data.reduce((acc, obj) => {
+    const name = obj.name
+    acc[name] = (acc[name] || 0) + 1
+    return acc
+  }, {})
 
 }
 
 function renderJs(xp, level, transaction) {
+  const data = transaction.map(project => flattenObject(project))
+  console.log("this is the data for piscine Js ", data)
+  const nameMap = data.reduce((acc, obj) => {
+    const name = obj.name
+    acc[name] = (acc[name] || 0) + 1
+    return acc
+  }, {})
 
 }
 
 
 function sortProjects(projects) {
-    const flat = projects.map(project => flattenObject(project))
-    flat.sort((a, b) => new Date(a.updatedAt) - new Date(b.updatedAt));
-    flat.forEach(project => {
-        project.createdAt = formatDateString(project.createdAt)
-        project.updatedAt = formatDateString(project.updatedAt)
-    })
-    return ` 
+  const flat = projects.map(project => flattenObject(project))
+  flat.sort((a, b) => new Date(a.updatedAt) - new Date(b.updatedAt));
+  flat.forEach(project => {
+    project.createdAt = formatDateString(project.createdAt)
+    project.updatedAt = formatDateString(project.updatedAt)
+  })
+  return ` 
         ${flat.map(project => `
             <div class="project"> 
                 <span> Project: ${project.name} </span>
                 <span> CreatedAt: ${project.createdAt}</span>
                 <span> UpdatedAt: ${project.updatedAt}</span>
                 <span> Grade: ${project.grade}</span>
-            </div>`)}
+            </div>`).join('')}
     `
 }
 
 
 //helper function for flattening data
 function flattenObject(obj, result = {}) {
-    for (let key in obj) {
-        if (typeof obj[key] === 'object' && obj[key] !== null) {
-            flattenObject(obj[key], result);
-        } else {
-            if (result[key]) {
-                result[key] = [].concat(result[key], obj[key]); 
-            } else {
-                result[key] = obj[key];
-            }
-        }
+  for (let key in obj) {
+    if (typeof obj[key] === 'object' && obj[key] !== null) {
+      flattenObject(obj[key], result);
+    } else {
+      if (result[key]) {
+        result[key] = [].concat(result[key], obj[key]);
+      } else {
+        result[key] = obj[key];
+      }
     }
-    return result;
+  }
+  return result;
 }
 
 function formatDateString(dateString) {
-    const date = new Date(dateString)
+  const date = new Date(dateString)
 
-    const optionsDate = { month: 'short', day: 'numeric', year: 'numeric' }
-    const formattedDate = date.toLocaleDateString('en-US', optionsDate)
-  
-    const optionsTime = { hour: 'numeric', minute: '2-digit', hour12: true }
-    const formattedTime = date.toLocaleTimeString('en-US', optionsTime).toLowerCase()
-  
-    return `${formattedDate} at ${formattedTime}`
-  }
-  
-  function createLineGraph(transactions) {
-    const data = transactions.map(project => flattenObject(project))
-    const processed = data
-  .map(d => ({
-    date: new Date(d.createdAt),
-    amount: d.amount / 1000 // Convert to KB
-  }))
-  .sort((a, b) => a.date - b.date);
+  const optionsDate = { month: 'short', day: 'numeric', year: 'numeric' }
+  const formattedDate = date.toLocaleDateString('en-US', optionsDate)
 
-// Calculate cumulative totals
-let runningTotal = 0;
-const cumulativeData = processed.map(d => {
-  runningTotal += d.amount;
-  return { 
-    date: d.date, 
-    amount: runningTotal,
-    kbAdded: d.amount // Store individual KB addition
-  };
-});
+  const optionsTime = { hour: 'numeric', minute: '2-digit', hour12: true }
+  const formattedTime = date.toLocaleTimeString('en-US', optionsTime).toLowerCase()
 
-// Add initial zero point
-if (cumulativeData.length > 0) {
-  cumulativeData.unshift({
-    date: new Date(cumulativeData[0].date.getTime() - 86400000),
-    amount: 0,
-    kbAdded: 0
-  });
+  return `${formattedDate} at ${formattedTime}`
 }
 
-// Visualization config
-const width = 800;
-const height = 400;
-const margin = { top: 50, right: 50, bottom: 40, left: 50 };
-const svgNS = "http://www.w3.org/2000/svg";
+function createLineGraph(transactions) {
+  const data = transactions.map(project => flattenObject(project))
+  const processed = data
+    .map(d => ({
+      date: new Date(d.createdAt),
+      amount: d.amount / 1000 // Convert to KB
+    }))
+    .sort((a, b) => a.date - b.date);
 
-// Create scales
-const xScale = d3.scaleTime()
-  .domain(d3.extent(cumulativeData, d => d.date))
-  .range([margin.left, width - margin.right]);
+  // Calculate cumulative totals
+  let runningTotal = 0;
+  const cumulativeData = processed.map(d => {
+    runningTotal += d.amount;
+    return {
+      date: d.date,
+      amount: runningTotal,
+      kbAdded: d.amount // Store individual KB addition
+    };
+  });
 
-const yScale = d3.scaleLinear()
-  .domain([0, d3.max(cumulativeData, d => d.amount)])
-  .range([height - margin.bottom, margin.top]);
+  // Add initial zero point
+  if (cumulativeData.length > 0) {
+    cumulativeData.unshift({
+      date: new Date(cumulativeData[0].date.getTime() - 86400000),
+      amount: 0,
+      kbAdded: 0
+    });
+  }
 
-// Line generator
-const line = d3.line()
-  .x(d => xScale(d.date))
-  .y(d => yScale(d.amount))
-  .curve(d3.curveMonotoneX);
+  // Visualization config
+  const width = 800;
+  const height = 400;
+  const margin = { top: 50, right: 50, bottom: 40, left: 50 };
+  const svgNS = "http://www.w3.org/2000/svg";
 
-// Date formatting
-const formatDate = d3.timeFormat("%b %Y");
-const firstDate = formatDate(cumulativeData[1].date);
-const lastDate = formatDate(cumulativeData[cumulativeData.length - 1].date);
+  // Create scales
+  const xScale = d3.scaleTime()
+    .domain(d3.extent(cumulativeData, d => d.date))
+    .range([margin.left, width - margin.right]);
 
-return `
+  const yScale = d3.scaleLinear()
+    .domain([0, d3.max(cumulativeData, d => d.amount)])
+    .range([height - margin.bottom, margin.top]);
+
+  // Line generator
+  const line = d3.line()
+    .x(d => xScale(d.date))
+    .y(d => yScale(d.amount))
+    .curve(d3.curveMonotoneX);
+
+  // Date formatting
+  const formatDate = d3.timeFormat("%b %Y");
+  const firstDate = formatDate(cumulativeData[1].date);
+  const lastDate = formatDate(cumulativeData[cumulativeData.length - 1].date);
+
+  return `
 <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="${svgNS}">
   <style>
     .tooltip {
@@ -215,38 +222,38 @@ return `
   <!-- Dynamic total display -->
   <text id="total-kb" x="${width - 150}" y="${margin.top}" text-anchor="end" font-size="12">
     <tspan dy="0">Total KB:</tspan>
-    <tspan dy="15" font-weight="600">${runningTotal < 1000 ? 
-      Math.round(runningTotal)  : 
+    <tspan dy="15" font-weight="600">${runningTotal < 1000 ?
+      Math.round(runningTotal) :
       Math.round(runningTotal).toLocaleString()}</tspan>
   </text>
 
   <!-- Data points with smart positioning -->
   ${cumulativeData.slice(1).map(d => {
-    const kb = d.kbAdded.toFixed(2);
-    const date = formatDate(d.date);
-    const xPos = xScale(d.date);
-    const yPos = yScale(d.amount);
-    
-    // Calculate tooltip position
-    const yThreshold = margin.top + 20;
-    const xThreshold = width - 100;
-    
-    let tooltipY = yPos - 8;
-    let tooltipX = xPos + 10;
-    let textAnchor = "start";
-    
-    // Adjust for top edge
-    if (yPos < yThreshold) {
-      tooltipY = yPos + 15;
-    }
-    
-    // Adjust for right edge
-    if (xPos > xThreshold) {
-      tooltipX = xPos - 100;
-      textAnchor = "end";
-    }
+        const kb = d.kbAdded.toFixed(2);
+        const date = formatDate(d.date);
+        const xPos = xScale(d.date);
+        const yPos = yScale(d.amount);
 
-    return `
+        // Calculate tooltip position
+        const yThreshold = margin.top + 20;
+        const xThreshold = width - 100;
+
+        let tooltipY = yPos - 8;
+        let tooltipX = xPos + 10;
+        let textAnchor = "start";
+
+        // Adjust for top edge
+        if (yPos < yThreshold) {
+          tooltipY = yPos + 15;
+        }
+
+        // Adjust for right edge
+        if (xPos > xThreshold) {
+          tooltipX = xPos - 100;
+          textAnchor = "end";
+        }
+
+        return `
       <g class="marker-group">
         <circle 
           class="dot"
@@ -266,9 +273,8 @@ return `
         </text>
       </g>
     `;
-  }).join('')}
+      }).join('')}
 </svg>
 `;
-  }
-  
-  
+}
+
