@@ -4,31 +4,34 @@ export function main(userQuery) {
   const user = userQuery.data.userData[0]
   main.innerHTML += userData(user)
 
-  //function render skills
-  const skills = userQuery.data.skills.module_level
-
-
+  
+  
   //function to render module stuff
   const module_xp = user.totalModuleXp.aggregate.sum.amount
   const module_level = user.module_level[0].level
   const transactions = userQuery.data.module_transactions
   const auditRatio = user.auditRatio
   const projects = userQuery.data.projects
-  main.innerHTML += renderModule(module_xp, module_level, transactions, auditRatio, projects, skills)
-
-
+  main.innerHTML += renderModule(module_xp, module_level, transactions, auditRatio, projects)
+  
+  
   //function to render piscine go
   const go_xp = user.totalGoXp.aggregate.sum.amount
   const go_level = user.piscineGo_level[0].level
   const go_transaction = userQuery.data.piscineGo_result
-  renderGo(go_xp, go_level, go_transaction)
-
-
+  main.innerHTML += renderGo(go_xp, go_level, go_transaction)
+  
+  
   //functio to render piscine js
   const js_xp = user.totalJsXp.aggregate.sum.amount
   const js_level = user.piscineJs_level[0].level
   const js_transaction = userQuery.data.piscineJs_result
-  renderJs(js_xp, js_level, js_transaction)
+  main.innerHTML += renderJs(js_xp, js_level, js_transaction)
+ 
+  //function render skills
+  const skills = userQuery.data.skills
+  renderSkills(skills)
+
 }
 
 function userData(user) {
@@ -44,7 +47,7 @@ function userData(user) {
     `
 }
 
-function renderModule(xp, level, transactions, ratio, projects, skills) {
+function renderModule(xp, level, transactions, ratio, projects) {
   return `
     <div class="module">
         <div class="xp">
@@ -75,6 +78,8 @@ function renderGo(xp, level, transaction) {
     return acc
   }, {})
 
+  return generatePieChart(data)
+
 }
 
 function renderJs(xp, level, transaction) {
@@ -85,6 +90,8 @@ function renderJs(xp, level, transaction) {
     acc[name] = (acc[name] || 0) + 1
     return acc
   }, {})
+
+  return generatePieChart(data)
 
 }
 
@@ -276,5 +283,85 @@ function createLineGraph(transactions) {
       }).join('')}
 </svg>
 `;
+}
+
+
+function generatePieChart(data) {
+   // Count pass (grade 1) and fail (grade 0) entries.
+   const passCount = data.filter(d => d.grade === 1).length;
+   const failCount = data.filter(d => d.grade === 0).length;
+   const total = passCount + failCount;
+   
+   // Pie chart data.
+   const pieData = [
+     { label: "Pass", value: passCount, color: "#4CAF50" },
+     { label: "Fail", value: failCount, color: "#F44336" }
+   ];
+   
+   // Dimensions.
+   const width = 400, height = 400;
+   const radius = Math.min(width, height) / 2 - 40;
+   
+   // Create a detached SVG element.
+   const svg = d3.create("svg")
+     .attr("width", width)
+     .attr("height", height);
+   
+   // Create a group element to center the pie chart.
+   const g = svg.append("g")
+     .attr("transform", `translate(${width / 2}, ${height / 2})`);
+   
+   // Generate the pie slices.
+   const pie = d3.pie()
+     .value(d => d.value)
+     .sort(null);
+   
+   // Create an arc generator.
+   const arc = d3.arc()
+     .innerRadius(0)
+     .outerRadius(radius);
+   
+   // For placing labels, use an arc with a smaller radius.
+   const labelArc = d3.arc()
+     .innerRadius(radius * 0.6)
+     .outerRadius(radius * 0.6);
+   
+   // Draw each slice.
+   const arcs = g.selectAll(".arc")
+     .data(pie(pieData))
+     .enter()
+     .append("g")
+     .attr("class", "arc");
+   
+   arcs.append("path")
+     .attr("d", arc)
+     .attr("fill", d => d.data.color)
+     .style("stroke", "#fff")
+     .style("stroke-width", "2px");
+   
+   // Add text labels inside each slice.
+   arcs.append("text")
+     .attr("transform", d => `translate(${labelArc.centroid(d)})`)
+     .attr("class", "chart-label")
+     .attr("text-anchor", "middle")
+     .text(d => {
+       const percentage = total === 0 ? 0 : ((d.data.value / total) * 100).toFixed(1);
+       return `${d.data.label}: ${percentage}%`;
+     });
+   
+   // Display the total attempts below the chart.
+   svg.append("text")
+     .attr("x", width / 2)
+     .attr("y", height - 20)
+     .attr("class", "total-text")
+     .text(`Total Attempts: ${total}`);
+   
+   // Return the SVG as an HTML string.
+   return svg.node().outerHTML;
+
+}
+
+function renderSkills(skills) {
+  console.log("this is the skills data", skills)
 }
 
