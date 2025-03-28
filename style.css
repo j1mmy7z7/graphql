@@ -46,14 +46,66 @@ body {
   }
   
   .module {
-    width: 80%;
-    border: 2px solid black;
     margin: auto;
     margin-top: 40px;
+    width: 80%;
     display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 10px;
+    border: 3px solid black;
+    grid-template-areas: 
+    'kb line-graph'
+    'level line-graph'
+    'ratio line-graph'
+    'projects projects';
+    gap: 20px;
+    
   }
+
+  .xp{
+    grid-area: kb;
+    height: 100px;
+    width: 100px;
+    border: 1px solid black;
+  }
+
+  .transactions{
+    grid-area: line-graph;
+    border: 3px solid blue; 
+
+  }
+
+  .level{
+    grid-area: level;
+    height: 100px;
+    width: 100px;
+    border: 1px solid black;
+  }
+
+  .ratio {
+    grid-area: ratio;
+    height: 100px;
+    width: 100px;
+    border: 1px solid black;
+  }
+
+  .projects{
+    grid-area: projects;
+  }
+
+
+  /* .projects{
+    border: 3px solid black;
+    grid-column-start: 1;
+    grid-column-end: 3;
+  }
+
+  .transactions{
+    border: 1px solid green;
+    height: 450px;
+    grid-row-start: 1;
+    grid-row-end: 3;
+    grid-column-start: 2;
+    grid-column-end: 3;
+  } */
 
   .piscine {
     width: 80%;
