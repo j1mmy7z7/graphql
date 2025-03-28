@@ -6,10 +6,9 @@ export function generatePieChart(data) {
     
     // Pie chart data.
     const pieData = [
-      { label: "Pass", value: passCount, color: "#4CAF50" },
-      { label: "Fail", value: failCount, color: "#F44336" }
+      { label: "Pass", value: passCount, color: "#8bd3c7" },
+      { label: "Fail", value: failCount, color:" #fd7f6f" }
     ];
-    
     // Dimensions.
     const width = 400, height = 400;
     const radius = Math.min(width, height) / 2 - 40;
