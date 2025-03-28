@@ -60,7 +60,6 @@ body {
   padding: 12px;
   width: 80%;
   display: grid;
-  border: 3px solid black;
   grid-template-areas:
     'kb line-graph'
     'level line-graph'
@@ -160,26 +159,42 @@ body {
   width: 100%;
   height: 500px;
   box-sizing: border-box;
-  padding: 8px;
-  padding-left: 12px;
+  padding: 16px;
   display: grid;
-  gap: 10px;
+  gap: 12px;
   font-family: "Figtree";
   border: 3px solid rgb(123, 0, 245);
   margin: auto;
-  overflow: scroll;
+  overflow-y: auto;
+  background: #f9f9f9;
 }
 
 .project {
-  height: 50px;
-  display: grid;
-  box-sizing: border-box;
+  display: flex;
+  font-size: 30px;
   align-items: center;
-  grid-template-columns: 1fr 1fr 1fr  1fr;
-  gap: 5px;
-  border-bottom: 2px solid rgb(64, 63, 63);
+  gap: 16px;
+  padding: 10px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
+.project span {
+  font-size: 14px;
+  color: #333;
+}
+
+/* Optional: style labels and data spans for better distinction */
+.label {
+  font-weight: bold;
+  margin-right: 4px;
+}
+
+.data {
+  margin-right: 8px;
+}
 
 .piscine {
   width: 80%;
@@ -189,7 +204,6 @@ body {
   padding: 12px;
   display: grid;
   gap: 10px;
-  border: 2px solid black;
   grid-template-areas:
     'level chart'
     'xp chart'
@@ -261,6 +275,7 @@ body {
   height: 600px;
   overflow: scroll;
   font-family: "Figtree";
+  background: #f9f9f9;
 }
 
 .quest {
@@ -270,7 +285,7 @@ body {
   grid-template-columns: 1fr 1fr;
   gap: 4px;
   padding: 3px;
-
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .chart-container {
@@ -278,10 +293,10 @@ body {
   margin-top: 40px;
   width: 80%;
   display: grid;
-  border: 2px solid black;
   box-sizing: border-box;
   padding: 12px;
   grid-template-columns: 1fr 1fr;
+  gap: 10px;
   font-family: "Figtree";
 }
 
@@ -313,4 +328,12 @@ body {
 .data {
   color: black;
   font-weight: bolder;
+}
+
+.radar{
+  border: 1px solid black;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: 10px;
 }

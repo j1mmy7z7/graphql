@@ -202,14 +202,14 @@ function renderSkills(data) {
    container.className = "chart-container";
    
    const techDiv = document.createElement("div");
-   techDiv.className = "radar-chart"
+   techDiv.className = "radar"
    techDiv.innerHTML += `<div class="chart-title"> Tech skills </div>`
    techDiv.innerHTML += drawRadarChart(
      techSkills, { maxValue: 100, width: 280, height: 300, extraMargin: 50 }
    );
    
    const techDiv2 = document.createElement("div");
-   techDiv2.className = "radar-chart"
+   techDiv2.className = "radar"
    techDiv2.innerHTML += `<div class="chart-title"> Technologies </div>`
    techDiv2.innerHTML += drawRadarChart(
      technologies, { maxValue: 100, width: 280, height: 300, extraMargin: 50 }
