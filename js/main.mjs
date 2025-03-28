@@ -53,7 +53,7 @@ function userData(user) {
 
 function renderModule(xp, level, transactions, ratio, projects) {
   return `
-  <span class="title"> Module </span>
+  <span class="main-title"> Module </span>
     <div class="module">
         <div class="xp main">
         <span class="title">Total xp</span>
@@ -88,14 +88,14 @@ function renderGo(xp, level, transaction) {
   }, {})
 
   return `
-  <span class="title">Piscine Go</span>
+  <span class="main-title">Piscine Go</span>
   <div class="piscine go"> 
     <div class="xp side"> 
-      <span> Total kb </span> 
+      <span class="title"> Total kb </span> 
       <div> ${Math.round(Number(xp) / 1000)}Kb </div>
     </div>
     <div class="level side">
-      <span> Level </span>
+      <span class="title"> Level </span>
       <div>${level} </div>
     </div>
     <div class="exercise">
@@ -120,14 +120,14 @@ function renderJs(xp, level, transaction) {
 
   
   return `
-  <span class="title">Piscine js</span>
+  <span class="main-title">Piscine js</span>
   <div class="piscine js"> 
     <div class="xp side">
-      <span> Total kb </span> 
+      <span class="title"> Total kb </span> 
       <div> ${Math.round(Number(xp) / 1000)}Kb </div> 
       </div>
     <div class="level side"> 
-      <span> level </span> 
+      <span class="title"> level </span> 
       <div> ${level} </div> 
     </div>
     <div class="exercise">
@@ -154,10 +154,10 @@ function sortProjects(projects) {
   return ` 
         ${flat.map(project => `
             <div class="project"> 
-                <span> Project: ${project.name} </span>
-                <span> CreatedAt: ${project.createdAt}</span>
-                <span> UpdatedAt: ${project.updatedAt}</span>
-                <span> Grade: ${project.grade.toFixed(1)}</span>
+                <span class="label"> Project: </span><span class="data">${project.name} </span>
+                <span class="label"> CreatedAt: </span><span class="data">${project.createdAt}</span>
+                <span class="label"> UpdatedAt: </span><span class="data">${project.updatedAt}</span>
+                <span class="label"> Grade: </span><span class="data">${project.grade.toFixed(1)}</span>
             </div>`).join('')}
     `
 }
@@ -205,14 +205,14 @@ function renderSkills(data) {
    techDiv.className = "radar-chart"
    techDiv.innerHTML += `<div class="chart-title"> Tech skills </div>`
    techDiv.innerHTML += drawRadarChart(
-     techSkills, { maxValue: 100, width: 250, height: 250, extraMargin: 50 }
+     techSkills, { maxValue: 100, width: 280, height: 300, extraMargin: 50 }
    );
    
    const techDiv2 = document.createElement("div");
    techDiv2.className = "radar-chart"
    techDiv2.innerHTML += `<div class="chart-title"> Technologies </div>`
    techDiv2.innerHTML += drawRadarChart(
-     technologies, { maxValue: 100, width: 250, height: 250, extraMargin: 50 }
+     technologies, { maxValue: 100, width: 280, height: 300, extraMargin: 50 }
    );
    
    container.appendChild(techDiv);
@@ -225,8 +225,8 @@ function renderExercise(data) {
   return `
     ${Object.entries(data).map(([key, value]) => ` 
       <div class="quest">  
-      <span class="exe-name"> Exercise: ${key}</span>  
-      <span>Attempts: ${value}</span>
+      <span class="exe-name label"> Exercise: </span> <span class="data">${key}</span>  
+      <span class="label">Attempts: </span> <span class="data">${value}</span>
       </div>`).join('')}
   `
 }
