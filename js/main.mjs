@@ -53,19 +53,19 @@ function userData(user) {
 
 function renderModule(xp, level, transactions, ratio, projects) {
   return `
-  <span class="title">Module </span>
+  <span class="title"> Module </span>
     <div class="module">
-        <div class="xp">
+        <div class="xp main">
         <span class="title">Total xp</span>
-            ${Math.round(Number(xp) / 1000)}kb
+            <div class="kb">${Math.round(Number(xp) / 1000)}kb </div>
         </div>
-        <div class="level">
+        <div class="level main">
         <span class="title">Your module level </span> 
-            ${level}
+            <div class="module-level"> ${level} </div>
         </div>
-        <div class="ratio"> 
+        <div class="ratio main"> 
         <span class="title">Your Audit Ratio </span>
-            ${Number(ratio).toFixed(1)}
+            <div class="module-ratio"> ${Number(ratio).toFixed(1)} </div>
         </div>
         <div class="transactions">
           <span class="title">Xp progression</span> 
@@ -90,8 +90,14 @@ function renderGo(xp, level, transaction) {
   return `
   <span class="title">Piscine Go</span>
   <div class="piscine go"> 
-    <div class="xp piscine"> ${Math.round(Number(xp) / 1000)}Kb </div>
-    <div class="level piscine"> level: ${level} </div>
+    <div class="xp side"> 
+      <span> Total kb </span> 
+      <div> ${Math.round(Number(xp) / 1000)}Kb </div>
+    </div>
+    <div class="level side">
+      <span> Level </span>
+      <div>${level} </div>
+    </div>
     <div class="exercise">
     <span class="title">Piscine Go exercises </span>
       ${renderExercise(nameMap)}
@@ -116,8 +122,14 @@ function renderJs(xp, level, transaction) {
   return `
   <span class="title">Piscine js</span>
   <div class="piscine js"> 
-    <div class="xp piscine"> ${Math.round(Number(xp) / 1000)}Kb </div>
-    <div class="level piscine"> level: ${level} </div>
+    <div class="xp side">
+      <span> Total kb </span> 
+      <div> ${Math.round(Number(xp) / 1000)}Kb </div> 
+      </div>
+    <div class="level side"> 
+      <span> level </span> 
+      <div> ${level} </div> 
+    </div>
     <div class="exercise">
       <span class="title">Piscine js exercises </span>
       ${renderExercise(nameMap)}
@@ -212,7 +224,7 @@ function renderSkills(data) {
 function renderExercise(data) {
   return `
     ${Object.entries(data).map(([key, value]) => ` 
-      <div> 
+      <div class="quest">  
       <span class="exe-name"> Exercise: ${key}</span>  
       <span>Attempts: ${value}</span>
       </div>`).join('')}
