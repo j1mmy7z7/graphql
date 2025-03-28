@@ -1,122 +1,177 @@
 body {
-    font-family: sans-serif;
-    display: grid;
-  }
-  
-  .chart-label {
-    font-size: 14px;
-    fill: #fff;
-    pointer-events: none;
-  }
-  .total-text {
-    font-size: 16px;
-    fill: #333;
-    text-anchor: middle;
-  }
+  font-family: sans-serif;
+  display: grid;
+}
 
-  .user-data {
-    width: 80%;
-    margin: auto;
-    height: 135px;
-    border: 1px solid black;
-  }
+.chart-label {
+  font-size: 14px;
+  fill: #fff;
+  pointer-events: none;
+}
 
-  .name {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 20px;
-  }
+.total-text {
+  font-size: 16px;
+  fill: #333;
+  text-anchor: middle;
+}
 
-  .welcome {
-    height: 80px;
-    border: 1px solid blue;
-    padding-left: 20px;
-    display: grid;
-    align-items: center;
-  }
+.user-data {
+  width: 80%;
+  margin: auto;
+  height: 135px;
+  border: 1px solid black;
+}
 
-  .campus {
-    height: 70px;
-    display: grid;
-    align-items: center;
-  }
+.name {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
 
-  .email {
-    padding-left: 20px;
-  }
-  
-  .module {
-    margin: auto;
-    margin-top: 40px;
-    width: 80%;
-    display: grid;
-    border: 3px solid black;
-    grid-template-areas: 
+.welcome {
+  height: 80px;
+  border: 1px solid blue;
+  padding-left: 20px;
+  display: grid;
+  align-items: center;
+}
+
+.campus {
+  height: 70px;
+  display: grid;
+  align-items: center;
+}
+
+.email {
+  padding-left: 20px;
+}
+
+.module {
+  margin: auto;
+  margin-top: 40px;
+  box-sizing: border-box;
+  padding: 12px;
+  width: 80%;
+  display: grid;
+  border: 3px solid black;
+  grid-template-areas:
     'kb line-graph'
     'level line-graph'
     'ratio line-graph'
     'projects projects';
-    gap: 20px;
-    
-  }
+  gap: 20px;
 
-  .xp{
-    grid-area: kb;
-    height: 100px;
-    width: 100px;
-    border: 1px solid black;
-  }
+}
 
-  .transactions{
-    grid-area: line-graph;
-    border: 3px solid blue; 
+.xp {
+  grid-area: kb;
+  height: 120px;
+  width: 200px;
+  border: 1px solid black;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+}
 
-  }
+.transactions {
+  grid-area: line-graph;
+  border: 3px solid blue;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+}
 
-  .level{
-    grid-area: level;
-    height: 100px;
-    width: 100px;
-    border: 1px solid black;
-  }
+.level {
+  grid-area: level;
+  height: 120px;
+  width: 200px;
+  border: 1px solid black;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+}
 
-  .ratio {
-    grid-area: ratio;
-    height: 100px;
-    width: 100px;
-    border: 1px solid black;
-  }
+.ratio {
+  grid-area: ratio;
+  height: 120px;
+  width: 200px;
+  border: 1px solid black;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+}
 
-  .projects{
-    grid-area: projects;
-  }
+.projects {
+  grid-area: projects;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  padding-left: 12px;
+  display: grid;
+  gap: 10px;
+  border: 1px solid rebeccapurple;
+  margin: auto;
+  overflow: scroll;
+}
 
+.piscine {
+  width: 80%;
+  margin: auto;
+  margin-top: 40px;
+  box-sizing: border-box;
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+  border: 2px solid black;
+  grid-template-areas:
+    'level chart'
+    'xp chart'
+    'exercise exercise';
+}
 
-  /* .projects{
-    border: 3px solid black;
-    grid-column-start: 1;
-    grid-column-end: 3;
-  }
+.xp.piscine {
+  grid-area: xp;
+}
 
-  .transactions{
-    border: 1px solid green;
-    height: 450px;
-    grid-row-start: 1;
-    grid-row-end: 3;
-    grid-column-start: 2;
-    grid-column-end: 3;
-  } */
+.level.piscine {
+  grid-area: level;
+}
 
-  .piscine {
-    width: 80%;
-    margin: auto;
-    margin-top: 40px;
-    display: grid;
-    border: 2px solid black;
-  }
+.chart {
+  grid-area: chart;
+  border: 2px solid black;
+  display: grid;
+  place-items: center;
+}
 
-  .chart-container {
-    margin-top: 40px;
-    margin: auto;
-    display: grid;
-  }
+.exercise {
+  grid-area: exercise;
+  width: 100%;
+  margin: auto;
+  border: 1px solid black;
+  box-sizing: border-box;
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 1fr 1fr;
+  height: 600px;
+  overflow: scroll;
+
+}
+
+.chart-container {
+  margin: auto;
+  margin-top: 40px;
+  width: 80%;
+  display: grid;
+  border: 2px solid black;
+  box-sizing: border-box;
+  padding: 12px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.radar-chart {
+  display: grid;
+  place-items: center;
+}
+

@@ -53,20 +53,26 @@ function userData(user) {
 
 function renderModule(xp, level, transactions, ratio, projects) {
   return `
+  <span class="title">Module </span>
     <div class="module">
         <div class="xp">
-            ${Math.round(Number(xp) / 1000)}
+        <span class="title">Total xp</span>
+            ${Math.round(Number(xp) / 1000)}kb
         </div>
-        <div class="level"> 
-            Level: ${level}
+        <div class="level">
+        <span class="title">Your module level </span> 
+            ${level}
         </div>
         <div class="ratio"> 
-            audit ratio: ${Number(ratio).toFixed(1)}
+        <span class="title">Your Audit Ratio </span>
+            ${Number(ratio).toFixed(1)}
         </div>
-        <div class="transactions"> 
+        <div class="transactions">
+          <span class="title">Xp progression</span> 
             ${createLineGraph(transactions)}
         </div> 
         <div class="projects"> 
+          <span class="title">Module projects </span>
             ${sortProjects(projects)}
         </div>
     </div> 
@@ -82,13 +88,16 @@ function renderGo(xp, level, transaction) {
   }, {})
 
   return `
+  <span class="title">Piscine Go</span>
   <div class="piscine go"> 
-    <div class="xp"> ${xp}Kb </div>
-    <div class="level"> level: ${level} </div>(
+    <div class="xp piscine"> ${Math.round(Number(xp) / 1000)}Kb </div>
+    <div class="level piscine"> level: ${level} </div>
     <div class="exercise">
-    ${renderExercise(nameMap)}
+    <span class="title">Piscine Go exercises </span>
+      ${renderExercise(nameMap)}
     </div>
     <div class="chart"> 
+      <span class="title"> Exercise pass rate </span>
       ${generatePieChart(data)}
     </div>
   </div>`
@@ -103,16 +112,18 @@ function renderJs(xp, level, transaction) {
     return acc
   }, {})
 
-  //return generatePieChart(data)
   
   return `
+  <span class="title">Piscine js</span>
   <div class="piscine js"> 
-    <div class="xp"> ${xp}Kb </div>
-    <div class="level"> level: ${level} </div>
+    <div class="xp piscine"> ${Math.round(Number(xp) / 1000)}Kb </div>
+    <div class="level piscine"> level: ${level} </div>
     <div class="exercise">
+      <span class="title">Piscine js exercises </span>
       ${renderExercise(nameMap)}
     </div>
-    <div class="chart"> 
+    <div class="chart">
+      <span class="title">Exercise pass rate </span>
       ${generatePieChart(data)}
     </div>
   </div>`
@@ -134,7 +145,7 @@ function sortProjects(projects) {
                 <span> Project: ${project.name} </span>
                 <span> CreatedAt: ${project.createdAt}</span>
                 <span> UpdatedAt: ${project.updatedAt}</span>
-                <span> Grade: ${project.grade}</span>
+                <span> Grade: ${project.grade.toFixed(1)}</span>
             </div>`).join('')}
     `
 }
@@ -179,15 +190,15 @@ function renderSkills(data) {
    container.className = "chart-container";
    
    const techDiv = document.createElement("div");
-   techDiv.className = "chart-title"
-   techDiv.textContent = "Tech Skills";
+   techDiv.className = "radar-chart"
+   techDiv.innerHTML += `<div class="chart-title"> Tech skills </div>`
    techDiv.innerHTML += drawRadarChart(
      techSkills, { maxValue: 100, width: 250, height: 250, extraMargin: 50 }
    );
    
    const techDiv2 = document.createElement("div");
-   techDiv2.className = "chart-title"
-   techDiv2.textContent = "Technologies"
+   techDiv2.className = "radar-chart"
+   techDiv2.innerHTML += `<div class="chart-title"> Technologies </div>`
    techDiv2.innerHTML += drawRadarChart(
      technologies, { maxValue: 100, width: 250, height: 250, extraMargin: 50 }
    );
@@ -202,8 +213,8 @@ function renderExercise(data) {
   return `
     ${Object.entries(data).map(([key, value]) => ` 
       <div> 
-      <span class="exe-name"> ${key}</span>  
-      <span>${value}</span>
+      <span class="exe-name"> Exercise: ${key}</span>  
+      <span>Attempts: ${value}</span>
       </div>`).join('')}
   `
 }
