@@ -57,7 +57,7 @@ function renderModule(xp, level, transactions, ratio, projects) {
         <div class="xp">
             ${Math.round(Number(xp) / 1000)}
         </div>
-        <div class="level module"> 
+        <div class="level"> 
             Level: ${level}
         </div>
         <div class="ratio"> 
@@ -75,7 +75,6 @@ function renderModule(xp, level, transactions, ratio, projects) {
 
 function renderGo(xp, level, transaction) {
   const data = transaction.map(project => flattenObject(project))
-  console.log("this is data for piscine Go", data)
   const nameMap = data.reduce((acc, obj) => {
     const name = obj.name
     acc[name] = (acc[name] || 0) + 1
@@ -85,7 +84,10 @@ function renderGo(xp, level, transaction) {
   return `
   <div class="piscine go"> 
     <div class="xp"> ${xp}Kb </div>
-    <div class="level"> level: ${level} </div>
+    <div class="level"> level: ${level} </div>(
+    <div class="exercise">
+    ${renderExercise(nameMap)}
+    </div>
     <div class="chart"> 
       ${generatePieChart(data)}
     </div>
@@ -95,7 +97,6 @@ function renderGo(xp, level, transaction) {
 
 function renderJs(xp, level, transaction) {
   const data = transaction.map(project => flattenObject(project))
-  console.log("this is the data for piscine Js ", data)
   const nameMap = data.reduce((acc, obj) => {
     const name = obj.name
     acc[name] = (acc[name] || 0) + 1
@@ -108,6 +109,9 @@ function renderJs(xp, level, transaction) {
   <div class="piscine js"> 
     <div class="xp"> ${xp}Kb </div>
     <div class="level"> level: ${level} </div>
+    <div class="exercise">
+      ${renderExercise(nameMap)}
+    </div>
     <div class="chart"> 
       ${generatePieChart(data)}
     </div>
@@ -193,3 +197,13 @@ function renderSkills(data) {
    
    return container
   }
+
+function renderExercise(data) {
+  return `
+    ${Object.entries(data).map(([key, value]) => ` 
+      <div> 
+      <span class="exe-name"> ${key}</span>  
+      <span>${value}</span>
+      </div>`).join('')}
+  `
+}
