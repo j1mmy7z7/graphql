@@ -220,6 +220,7 @@ body {
   place-items: center;
   grid-template-rows: 1fr 2fr;
   font-family: "Figtree";
+  justify-self: center;
 }
 
 
@@ -243,6 +244,7 @@ body {
   place-items: center;
   grid-template-rows: 1fr 2fr;
   font-family: "Figtree";
+  justify-self: center;
 }
 
 .level.side span {
