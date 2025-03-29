@@ -1,6 +1,7 @@
 body {
   font-family: sans-serif;
   display: grid;
+  background-image: linear-gradient(to left, #ADB2D4, #C7D9DD, #D5E5D5);
 }
 
 .chart-label {
@@ -21,7 +22,9 @@ body {
   height: 135px;
   border: 1px solid black;
   font-family: "Merienda";
-
+  background-color: #645a77;
+  color: rgb(255, 255, 255);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
 .name {
@@ -72,8 +75,9 @@ body {
 .xp.main {
   grid-area: kb;
   height: 150px;
+  background-color: whitesmoke;
   width: 250px;
-  border: 1px solid black;
+  border: 3px solid rgb(30, 102, 130);
   box-sizing: border-box;
   display: grid;
   place-items: center;
@@ -95,7 +99,8 @@ body {
 
 .transactions {
   grid-area: line-graph;
-  border: 3px solid blue;
+  border: 3px solid rgb(30, 102, 130);
+  background-color: white;
   display: grid;
   place-items: center;
   box-sizing: border-box;
@@ -103,10 +108,11 @@ body {
 
 .level.main {
   grid-area: level;
+  background-color: whitesmoke;
   height: 150px;
   width: 250px;
   padding: 5px;
-  border: 1px solid black;
+  border: 3px solid rgb(30, 102, 130);
   box-sizing: border-box;
   display: grid;
   place-items: center;
@@ -132,9 +138,10 @@ body {
 
 .ratio {
   grid-area: ratio;
+  background-color: whitesmoke;
   height: 150px;
   width: 250px;
-  border: 1px solid black;
+  border: 3px solid rgb(30, 102, 130);
   box-sizing: border-box;
   display: grid;
   place-items: center;
@@ -163,7 +170,7 @@ body {
   display: grid;
   gap: 12px;
   font-family: "Figtree";
-  border: 3px solid rgb(123, 0, 245);
+  border: 3px solid rgb(30, 102, 130);
   margin: auto;
   overflow-y: auto;
   background: #f9f9f9;
@@ -214,7 +221,8 @@ body {
   grid-area: xp;
   height: 200px;
   width: 300px;
-  border: 1px solid black;
+  border: 3px solid rgb(30, 102, 130);
+  background-color: whitesmoke;
   box-sizing: border-box;
   display: grid;
   place-items: center;
@@ -239,7 +247,8 @@ body {
   width: 300px;
   height: 200px;
   box-sizing: border-box;
-  border: 1px solid black;
+  border: 3px solid rgb(30, 102, 130);
+  background-color: whitesmoke;
   display: grid;
   place-items: center;
   grid-template-rows: 1fr 2fr;
@@ -259,7 +268,8 @@ body {
 
 .chart {
   grid-area: chart;
-  border: 2px solid black;
+  border: 3px solid rgb(30, 102, 130);
+  background-color: whitesmoke;
   display: grid;
   place-items: center;
 }
@@ -268,7 +278,7 @@ body {
   grid-area: exercise;
   width: 100%;
   margin: auto;
-  border: 1px solid black;
+  border: 3px solid rgb(30, 102, 130);
   box-sizing: border-box;
   padding: 12px;
   display: grid;
@@ -333,7 +343,8 @@ body {
 }
 
 .radar{
-  border: 1px solid black;
+  border: 3px solid rgb(30, 102, 130);
+  background-color: white;
   display: grid;
   place-items: center;
   box-sizing: border-box;
