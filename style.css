@@ -401,3 +401,69 @@ body {
 .xp.side div {
   color: rgb(30, 102, 130); 
 }
+
+/* Media Queries */
+@media (max-width: 768px) {
+  .module {
+    grid-template-areas:
+      'kb'
+      'level'
+      'ratio'
+      'line-graph'
+      'projects';
+    width: 95%;
+    gap: 15px;
+  }
+
+  .chart-container {
+    grid-template-columns: 1fr;
+    width: 95%;
+  }
+
+  .xp.main,
+  .level.main,
+  .ratio.main {
+    width: 100%;
+  }
+
+  .piscine {
+    grid-template-areas:
+      'level'
+      'xp'
+      'chart'
+      'exercise';
+    width: 95%;
+  }
+
+  .xp.side,
+  .level.side {
+    width: 100%;
+  }
+
+  .exercise {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
+
+@media (max-width: 576px) {
+  .user-data {
+    width: 95%;
+  }
+
+  .name {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .welcome {
+    font-size: 30px;
+  }
+
+  .campus {
+    font-size: 20px;
+  }
+
+  .email {
+    font-size: 16px;
+  }
+}
