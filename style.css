@@ -166,6 +166,7 @@ body {
   font-size: 50px;
 }
 
+/* Updated Project Styles */
 .projects {
   grid-area: projects;
   width: 100%;
@@ -175,27 +176,26 @@ body {
   display: grid;
   gap: 12px;
   font-family: "Figtree";
-  border: 3px solid rgb(30, 102, 130);
+  border: 3px solid #27ae60; /* Emerald Green border */
   margin: auto;
   overflow-y: auto;
-  background: #f9f9f9;
+  background: #ecf0f1; /* Light Gray background */
 }
 
 .project {
   display: flex;
-  font-size: 30px;
   align-items: center;
   gap: 16px;
   padding: 10px;
-  background: white;
+  background: #fff;
   border: 1px solid #ddd;
   border-radius: 6px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease; /* Smooth transition */
 }
 
-.project span {
-  font-size: 14px;
-  color: #333;
+.project:hover {
+  background-color: #d5f5e3; /* Lighter green on hover */
 }
 
 /* Optional: style labels and data spans for better distinction */
@@ -279,30 +279,46 @@ body {
   place-items: center;
 }
 
+/* Updated Exercise Styles */
 .exercise {
   grid-area: exercise;
   width: 100%;
   margin: auto;
-  border: 3px solid rgb(30, 102, 130);
+  border: 3px solid #f39c12; /* Sunflower Yellow border */
   box-sizing: border-box;
   padding: 12px;
   display: grid;
-  gap: 8px;
-  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
   height: 600px;
-  overflow: scroll;
+  overflow: auto; 
   font-family: "Figtree";
-  background: #f9f9f9;
+  background: #fef5e7;
 }
 
 .quest {
-  border: 2px ridge gray;
+  border: 1px solid #ddd; /* Soft border */
   box-sizing: border-box;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  padding: 3px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex; /* Use flexbox for layout */
+  flex-direction: column; /* Stack items vertically */
+  justify-content: center; 
+  align-items: center; 
+  padding: 10px;
+  border-radius: 8px; /* Rounded corners */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); 
+  background: #fff; 
+  text-align: center; 
+}
+
+.quest .label {
+  font-weight: bold;
+  color: #333; 
+  margin-bottom: 5px; 
+}
+
+.quest .data {
+  color: #8e44ad;
+  font-weight: bolder;
 }
 
 .chart-container {
@@ -329,11 +345,13 @@ body {
   margin: 20px auto 20px;
   font-family: "Merienda";
   font-size: 35px;
+  color: #8e44ad; 
 }
 
 .title {
   font-family: "Merienda";
   font-size: 22px;
+  color: #9b59b6; 
 }
 
 .label {
@@ -343,7 +361,7 @@ body {
 }
 
 .data {
-  color: black;
+  color: #8e44ad; 
   font-weight: bolder;
 }
 
@@ -354,4 +372,32 @@ body {
   place-items: center;
   box-sizing: border-box;
   padding: 10px;
+}
+
+.piscine.go .exercise {
+  background: #f0f8ff; 
+  border: 2px solid #a7c7e7; 
+}
+
+.piscine.go .quest {
+  border: 1px solid #bdc3c7; 
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); 
+  background: #fff; 
+}
+
+.piscine.go .quest .label {
+  color: #2980b9; 
+}
+
+.piscine.go .quest .data {
+  color: #3498db; 
+  font-weight: bolder;
+}
+
+.level.main div,
+.xp.main div,
+.ratio div,
+.level.side div,
+.xp.side div {
+  color: rgb(30, 102, 130); 
 }
