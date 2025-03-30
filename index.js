@@ -25,7 +25,7 @@ function setupLoginHandler() {
         const password = document.getElementById('password').value;
         
         const authResult = await authorize(username, password);
-        console.log("this is the auth result ,,, ", authResult)
+        //console.log("this is the auth result ,,, ", authResult)
         if (authResult.success) {
             renderMainPage(authResult.token);
         } else {
