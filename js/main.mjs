@@ -54,9 +54,9 @@ function userData(user) {
 function renderModule(xp, level, transactions, ratio, projects) {
   let xpDisplay;
   if (xp >= 1000000) {  
-    xpDisplay = `${(Math.round(Number(xp) / 1000000))} MB`;
+    xpDisplay = `${(Number(xp) / 1000000).toFixed(1)} MB`;
   } else if (xp >= 1000) {  
-    xpDisplay = `${(Math.round(Number(xp) / 1000))} KB`;
+    xpDisplay = `${(Number(xp) / 1000).toFixed(0)} KB`;
   } else {
     xpDisplay = `${xp} bytes`;
   }
@@ -97,9 +97,9 @@ function renderGo(xp, level, transaction) {
 
   let xpDisplay;
   if (xp >= 1000000) {  
-    xpDisplay = `${(Math.round(Number(xp) / 1000000))} MB`;
+    xpDisplay = `${(Number(xp) / 1000000).toFixed(1)} MB`;
   } else if (xp >= 1000) {  
-    xpDisplay = `${(Math.round(Number(xp) / 1000))} KB`;
+    xpDisplay = `${(Number(xp) / 1000).toFixed(0)} KB`;
   } else {
     xpDisplay = `${xp} bytes`;
   }
@@ -135,14 +135,13 @@ function renderJs(xp, level, transaction) {
   }, {})
 
   let xpDisplay;
-  if (xp >= 1000000) {  // 1 MB in bytes
-    xpDisplay = `${(Math.round(Number(xp) / 1000000))} MB`;
-  } else if (xp >= 1000) {  // 1 KB in bytes
-    xpDisplay = `${(Math.round(Number(xp) / 1000))} KB`;
+  if (xp >= 1000000) {  
+    xpDisplay = `${(Number(xp) / 1000000).toFixed(1)} MB`;
+  } else if (xp >= 1000) {  
+    xpDisplay = `${(Number(xp) / 1000).toFixed(0)} KB`;
   } else {
     xpDisplay = `${xp} bytes`;
   }
-
   
   return `
   <span class="main-title">Piscine js</span>
