@@ -52,12 +52,20 @@ function userData(user) {
 }
 
 function renderModule(xp, level, transactions, ratio, projects) {
+  let xpDisplay;
+  if (xp >= 1000000) {  
+    xpDisplay = `${(Math.round(Number(xp) / 1000000))} MB`;
+  } else if (xp >= 1000) {  
+    xpDisplay = `${(Math.round(Number(xp) / 1000))} KB`;
+  } else {
+    xpDisplay = `${xp} bytes`;
+  }
   return `
   <span class="main-title"> Module </span>
     <div class="module">
         <div class="xp main">
         <span class="title">Total xp</span>
-            <div class="kb">${Math.round(Number(xp) / 1000)}kb </div>
+            <div class="kb">${xpDisplay} </div>
         </div>
         <div class="level main">
         <span class="title">Your module level </span> 
@@ -87,12 +95,20 @@ function renderGo(xp, level, transaction) {
     return acc
   }, {})
 
+  let xpDisplay;
+  if (xp >= 1000000) {  
+    xpDisplay = `${(Math.round(Number(xp) / 1000000))} MB`;
+  } else if (xp >= 1000) {  
+    xpDisplay = `${(Math.round(Number(xp) / 1000))} KB`;
+  } else {
+    xpDisplay = `${xp} bytes`;
+  }
   return `
   <span class="main-title">Piscine Go</span>
   <div class="piscine go"> 
     <div class="xp side"> 
       <span class="title"> Total kb </span> 
-      <div> ${Math.round(Number(xp) / 1000)}Kb </div>
+      <div> ${xpDisplay}</div>
     </div>
     <div class="level side">
       <span class="title"> Level </span>
@@ -118,13 +134,22 @@ function renderJs(xp, level, transaction) {
     return acc
   }, {})
 
+  let xpDisplay;
+  if (xp >= 1000000) {  // 1 MB in bytes
+    xpDisplay = `${(Math.round(Number(xp) / 1000000))} MB`;
+  } else if (xp >= 1000) {  // 1 KB in bytes
+    xpDisplay = `${(Math.round(Number(xp) / 1000))} KB`;
+  } else {
+    xpDisplay = `${xp} bytes`;
+  }
+
   
   return `
   <span class="main-title">Piscine js</span>
   <div class="piscine js"> 
     <div class="xp side">
       <span class="title"> Total kb </span> 
-      <div> ${Math.round(Number(xp) / 1000)}Kb </div> 
+      <div> ${xpDisplay} </div> 
       </div>
     <div class="level side"> 
       <span class="title"> level </span> 
