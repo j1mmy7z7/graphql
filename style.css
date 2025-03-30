@@ -74,7 +74,9 @@ body {
     'ratio line-graph'
     'projects projects';
   gap: 20px;
-
+  background: var(--gradient-1);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
 }
 
 .xp.main {
@@ -220,6 +222,9 @@ body {
     'level chart'
     'xp chart'
     'exercise exercise';
+  background: var(--gradient-2);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
 }
 
 .xp.side{
@@ -331,6 +336,9 @@ body {
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   font-family: "Figtree";
+  background: var(--gradient-3);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
 }
 
 .radar-chart {
@@ -466,4 +474,106 @@ body {
   .email {
     font-size: 16px;
   }
+}
+
+/* Typography improvements */
+:root {
+  --heading-font: "Merienda", system-ui;
+  --body-font: "Figtree", system-ui;
+  --gradient-1: linear-gradient(to right, #e2e8f0, #f8fafc);
+  --gradient-2: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  --gradient-3: linear-gradient(to right bottom, #f0f4f8, #edf2f7);
+}
+
+.main-title {
+  font-family: var(--heading-font);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #4a5568;
+  letter-spacing: -0.02em;
+  margin: 2rem auto;
+  text-align: center;
+}
+
+.title {
+  font-family: var(--heading-font);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 0.5rem;
+}
+
+/* Main container gradients */
+.module {
+  background: var(--gradient-1);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.piscine {
+  background: var(--gradient-2);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.chart-container {
+  background: var(--gradient-3);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+/* Typography for data displays */
+.xp.main div,
+.level.main div,
+.ratio div,
+.xp.side div,
+.level.side div {
+  font-family: var(--body-font);
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: #2d3748;
+  letter-spacing: -0.02em;
+}
+
+/* Label typography */
+.label {
+  font-family: var(--body-font);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #4a5568;
+  letter-spacing: 0.025em;
+}
+
+.data {
+  font-family: var(--body-font);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+/* Project and Exercise typography */
+.project, .quest {
+  font-family: var(--body-font);
+  line-height: 1.5;
+}
+
+.exe-name {
+  font-weight: 600;
+  color: #2d3748;
+  font-size: 1rem;
+}
+
+/* Welcome section typography */
+.welcome {
+  font-family: var(--heading-font);
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2d3748;
+  letter-spacing: -0.02em;
+}
+
+.campus, .email {
+  font-family: var(--body-font);
+  color: #4a5568;
+  opacity: 0.9;
 }
