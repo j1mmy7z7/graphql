@@ -95,7 +95,8 @@ You can use SVG to create the following types of graphs:
 - **skills**: A radar chart showing different skills and technologies interacted with
 
 ## Hosting
-
+- I chose netlify bcoz it was easy to set-up(drag and drop)
+- The project is hosted [here](https://jmuchiri-graphql.netlify.app/)
 
 ## How to Run
 
