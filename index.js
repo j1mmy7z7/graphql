@@ -1,42 +1,67 @@
-import { authorize } from "./js/auth.mjs";
-import { query } from "./js/query.mjs";
-import { main } from "./js/main.mjs";
+import { authorize, checkAuth, logout } from './js/auth.mjs';
+import { main } from './js/main.mjs';
+import { renderLoginPage } from './js/login.mjs';
+import { query } from './js/query.mjs'
 
 document.addEventListener('DOMContentLoaded', async () => {
-    const bear_token = await authorize()
-    // localStorage.setItem("bear", bear_token)
-    // const token = bear_token ? localStorage.getItem("bear"): bear_token
-
-
-    let data = JSON.parse(localStorage.getItem('fetchedData'));
-
-    if (data) {
-        console.log("we retrieved the data from local storage")
-        main(data);
+    const content = document.querySelector('.content');
+    
+    // Check if we have a stored token
+    const token = checkAuth();
+    
+    if (!token) {
+        content.innerHTML = renderLoginPage();
+        setupLoginHandler();
     } else {
-        try {
-            const response = await fetch("https://learn.zone01kisumu.ke/api/graphql-engine/v1/graphql", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Authorization": `Bearer ${bear_token}`
-                },
-                body: JSON.stringify({ query })
-            })
-
-            if (response.status !== 200) {
-                data = await response.json()
-                console.log(`The issue is ${data}`)
-            } else {
-                data = await response.json()
-            }
-
-            localStorage.setItem('fetchedData', JSON.stringify(data));
-            main(data)
-        } catch (e) {
-            console.error(e)
-        }
+        renderMainPage(token);
     }
+});
 
+function setupLoginHandler() {
+    const loginForm = document.getElementById('loginForm');
+    loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        
+        const authResult = await authorize(username, password);
+        console.log("this is the auth result ,,, ", authResult)
+        if (authResult.success) {
+            renderMainPage(authResult.token);
+        } else {
+            document.querySelector('.content').innerHTML = 
+                renderLoginPage(authResult.error);
+            setupLoginHandler();
+        }
+    });
+}
 
-})
+async function renderMainPage(token) {
+    // Add logout button
+    const logoutBtn = document.createElement('button');
+    logoutBtn.className = 'logout-btn';
+    logoutBtn.textContent = 'Logout';
+    logoutBtn.onclick = logout;
+    document.body.appendChild(logoutBtn);
+    
+    try {
+        const response = await fetch("https://learn.zone01kisumu.ke/api/graphql-engine/v1/graphql", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({ query })
+        });
+
+        if (response.status === 200) {
+            const data = await response.json();
+            main(data);
+        } else {
+            logout();
+        }
+    } catch (e) {
+        console.error(e);
+        logout();
+    }
+}
