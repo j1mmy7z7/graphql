@@ -4,7 +4,7 @@ import { drawRadarChart } from "./radargraph.mjs"
 
 export function main(userQuery) {
   const main = document.querySelector('.content')
-  console.log(userQuery)
+  main.innerHTML = ""
   const user = userQuery.data.userData[0]
   main.innerHTML += userData(user)
 
