@@ -18,11 +18,12 @@ export function main(userQuery) {
   const projects = userQuery.data.projects
   main.innerHTML += renderModule(module_xp, module_level, transactions, auditRatio, projects)
   
-  
-  const go_xp = user.totalGoXp.aggregate.sum.amount
-  const go_level = user.piscineGo_level[0].level
-  const go_transaction = userQuery.data.piscineGo_result
-  main.innerHTML += renderGo(go_xp, go_level, go_transaction)
+  //this should render piscine go but works for piscine one for now
+
+  // const go_xp = user.totalGoXp.aggregate.sum.amount
+  // const go_level = user.piscineGo_level[0].level
+  // const go_transaction = userQuery.data.piscineGo_result
+  // main.innerHTML += renderGo(go_xp, go_level, go_transaction)
   
   
   //functio to render piscine js
@@ -87,44 +88,46 @@ function renderModule(xp, level, transactions, ratio, projects) {
 `
 }
 
-function renderGo(xp, level, transaction) {
-  const data = transaction.map(project => flattenObject(project))
-  const nameMap = data.reduce((acc, obj) => {
-    const name = obj.name
-    acc[name] = (acc[name] || 0) + 1
-    return acc
-  }, {})
+//removing go for now(should use one function to render both piscines)
 
-  let xpDisplay;
-  if (xp >= 1000000) {  
-    xpDisplay = `${(Number(xp) / 1000000).toFixed(1)} MB`;
-  } else if (xp >= 1000) {  
-    xpDisplay = `${(Number(xp) / 1000).toFixed(0)} KB`;
-  } else {
-    xpDisplay = `${xp} bytes`;
-  }
-  return `
-  <span class="main-title">Piscine Go</span>
-  <div class="piscine go"> 
-    <div class="xp side"> 
-      <span class="title"> Total kb </span> 
-      <div> ${xpDisplay}</div>
-    </div>
-    <div class="level side">
-      <span class="title"> Level </span>
-      <div>${level} </div>
-    </div>
-    <div class="exercise">
-    <span class="title">Piscine Go exercises </span>
-      ${renderExercise(nameMap)}
-    </div>
-    <div class="chart"> 
-      <span class="title"> Exercise pass rate </span>
-      ${generatePieChart(data)}
-    </div>
-  </div>`
+// function renderGo(xp, level, transaction) {
+//   const data = transaction.map(project => flattenObject(project))
+//   const nameMap = data.reduce((acc, obj) => {
+//     const name = obj.name
+//     acc[name] = (acc[name] || 0) + 1
+//     return acc
+//   }, {})
 
-}
+//   let xpDisplay;
+//   if (xp >= 1000000) {  
+//     xpDisplay = `${(Number(xp) / 1000000).toFixed(1)} MB`;
+//   } else if (xp >= 1000) {  
+//     xpDisplay = `${(Number(xp) / 1000).toFixed(0)} KB`;
+//   } else {
+//     xpDisplay = `${xp} bytes`;
+//   }
+//   return `
+//   <span class="main-title">Piscine Go</span>
+//   <div class="piscine go"> 
+//     <div class="xp side"> 
+//       <span class="title"> Total kb </span> 
+//       <div> ${xpDisplay}</div>
+//     </div>
+//     <div class="level side">
+//       <span class="title"> Level </span>
+//       <div>${level} </div>
+//     </div>
+//     <div class="exercise">
+//     <span class="title">Piscine Go exercises </span>
+//       ${renderExercise(nameMap)}
+//     </div>
+//     <div class="chart"> 
+//       <span class="title"> Exercise pass rate </span>
+//       ${generatePieChart(data)}
+//     </div>
+//   </div>`
+
+// }
 
 function renderJs(xp, level, transaction) {
   const data = transaction.map(project => flattenObject(project))

@@ -81,19 +81,6 @@ export const query = `
     }
   }
   
-  #results for pisicne go
-	piscineGo_result:result (where: { 
-    _and: [
-      { eventId: { _eq: 5 } },
-      { object: { type: { _neq: "piscine" } } }
-    ]
-  }){
-	grade
-	object{
-		name
-		type
-		}
-	}
   
   #results for piscine js
   piscineJs_result:result (where: { 
@@ -111,3 +98,21 @@ export const query = `
 }
 
 `
+// initial query for piscine go
+//this query works for piscine one
+
+
+// #results for pisicne go
+// 	piscineGo_result:result (where: { 
+//     _and: [
+//       { eventId: { _eq: 5 } },
+//       { object: { type: { _neq: "piscine" } } }
+//     ]
+//   }){
+// 	grade
+// 	object{
+// 		name
+// 		type
+// 		}
+// 	}
+  
